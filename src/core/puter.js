@@ -171,6 +171,7 @@ export async function txt2vid(prompt, options = {}) {
 export async function txt2speech(text, options = {}) {
   await ensureAuth();
   const { testMode, rest } = splitTestMode(options);
+  // The SDK accepts a trailing boolean for test mode in its verbose object form.
   const audio = await ai().txt2speech(text, rest, testMode);
   return audio;
 }

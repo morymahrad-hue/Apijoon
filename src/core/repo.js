@@ -8,7 +8,7 @@ export const usage = counter(STORE_KEYS.usage);
 
 // Audio history is session-scoped by default (blob URLs are not persistent),
 // but we still remember metadata for the dashboard.
-export const audioHistory = collection('apijoon:audio');
+export const audioHistory = collection(STORE_KEYS.audio);
 
 export function newConversation(model, systemPrompt = '') {
   const now = Date.now();

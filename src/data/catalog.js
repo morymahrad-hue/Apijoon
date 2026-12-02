@@ -21,7 +21,7 @@ export const CHAT_MODELS = [
   { id: 'mistral-large-latest', label: 'Mistral Large', vendor: 'Mistral', tag: 'متن‌باز' },
   { id: 'qwen-max', label: 'Qwen Max', vendor: 'Alibaba', tag: 'چندزبانه' },
   { id: 'moonshotai/kimi-k2', label: 'Kimi K2', vendor: 'Moonshot', tag: 'عامل‌محور' },
-];;
+];
 
 // Puter.js image models. `opts` map to the options each provider supports.
 export const IMAGE_MODELS = [
@@ -114,6 +114,7 @@ export const STORE_KEYS = {
   conversations: 'apijoon:conversations',
   gallery: 'apijoon:gallery',
   usage: 'apijoon:usage',
+  audio: 'apijoon:audio',
 };
 
 export function findModel(list, id) {

@@ -1,16 +1,14 @@
-import { el, icon, esc, toast, copyText, confirmDialog, autoResize, fmtTime, uid, emptyState } from '../core/dom.js';
+import { el, icon, esc, toast, copyText, confirmDialog, autoResize, fmtTime, emptyState } from '../core/dom.js';
 import { t } from '../core/i18n.js';
 import { settings } from '../core/settings.js';
-import { conversations, newConversation, appendMessage, patchMessage, replaceLastAssistant } from '../core/repo.js';
-import { chat, normalizeError } from '../core/puter.js';
+import { conversations, newConversation, appendMessage, patchMessage, usage } from '../core/repo.js';
+import { chat, normalizeError, listModels } from '../core/puter.js';
 import { resolveChatModel } from '../core/resolve.js';
-import { listModels } from '../core/puter.js';
 import { shrinkImage } from '../core/media.js';
 import { renderMarkdown, estimateTokens, stripMarkdown } from '../core/markdown.js';
 import { session } from '../core/store.js';
 import { CHAT_MODELS, QUICK_PROMPTS, findModel } from '../data/catalog.js';
 import { promptChips } from '../components/ui.js';
-import { bus } from '../core/store.js';
 
 let state = {
   convId: null,
@@ -405,8 +403,12 @@ export function renderChat() {
       if (!finalText) throw new Error('پاسخ خالی از مدل برگشت.');
       const inTok = result.usage?.inputTokens ?? result.usage?.input_tokens ?? estimateTokens(JSON.stringify(payload));
       const outTok = result.usage?.outputTokens ?? result.usage?.output_tokens ?? estimateTokens(finalText);
-      if (!session.tokensIn) session.tokensIn += Number(inTok) || 0;
-      session.tokensOut += Number(outTok) || 0;
+      // A streaming usage chunk may already have credited these tokens; only
+      // fall back to estimates when the provider did not report usage.
+      if (!result.usage) {
+        session.tokensIn += Number(inTok) || 0;
+        session.tokensOut += Number(outTok) || 0;
+      }
       usage.bump(1);
       session.chats += 1;
 
@@ -414,7 +416,7 @@ export function renderChat() {
         content: finalText,
         reasoning: result.reasoning || streamed.reasoning || '',
         pending: false,
-        model,
+        model: useModel,
         tokens: { in: inTok, out: outTok },
       });
       paintUsage(inTok, outTok, started);
@@ -473,7 +475,8 @@ export function renderChat() {
       // ending with the user turn it must answer.
       const payload = buildPayload(conversations.get(conv.id));
       const resolved = await resolveChatModel(modelSelect.value);
-      const result = await chat(payload, { model: resolved.model, stream: settings.get('stream') !== false }, {
+      if (resolved.replaced) toast(`با مدل موجود «${resolved.model}» ادامه می‌دم.`, 'warn', 4000);
+      const result = await chat(payload, { model: resolved.model, stream: settings.get('stream') !== false },
         signal: state.abort.signal,
         onDelta: ({ text, reasoning }) => {
           streamed.text = text;
@@ -488,7 +491,7 @@ export function renderChat() {
       });
       const finalText = result.text || streamed.text;
       patchMessage(conv.id, conversations.get(conv.id).messages.at(-1).id, {
-        content: finalText, reasoning: result.reasoning || streamed.reasoning || '', pending: false, model: modelSelect.value,
+        content: finalText, reasoning: result.reasoning || streamed.reasoning || '', pending: false, model: resolved.model,
       });
     } catch (err) {
       const info = normalizeError(err);

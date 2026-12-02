@@ -2,7 +2,7 @@ import { el, icon, esc, toast, downloadFile, fileToDataURL, fmtDate, emptyState,
 import { t } from '../core/i18n.js';
 import { settings } from '../core/settings.js';
 import { txt2img, normalizeError } from '../core/puter.js';
-import { addMedia, gallery } from '../core/repo.js';
+import { gallery } from '../core/repo.js';
 import { saveMedia, resolveMediaURL, deleteMedia } from '../core/media.js';
 import { session } from '../core/store.js';
 import { IMAGE_MODELS, IMAGE_RATIOS, QUICK_PROMPTS, findModel } from '../data/catalog.js';

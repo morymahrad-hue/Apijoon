@@ -1,4 +1,4 @@
-import { el, icon, esc, fmtNum, emptyState } from '../core/dom.js';
+import { el, icon, esc, fmtNum } from '../core/dom.js';
 import { t } from '../core/i18n.js';
 import { session } from '../core/store.js';
 import { conversations, gallery, audioHistory } from '../core/repo.js';

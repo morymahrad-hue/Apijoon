@@ -119,7 +119,8 @@ textarea.value = 'سلام، خودت رو معرفی کن';
 window.document.querySelector('.composer .icon-btn[style*="--grad"]').click();
 await new Promise((r) => setTimeout(r, 250));
 const assistantText = [...window.document.querySelectorAll('.msg.assistant .msg-content')].map((n) => n.textContent).join(' ');
-if (!assistantText.includes('Hello') && !assistantText.includes('⚠️')) failures.push('chat did not render assistant reply');
+if (!assistantText.includes('Hello') || assistantText.includes('⚠️')) failures.push(`chat did not render assistant reply: ${assistantText.slice(0, 160)}`);
+if (errors.length) failures.push(...errors.map((e) => `runtime before assertions: ${e?.stack || e}`));
 
 // Interaction: generate an image.
 window.location.hash = '#/image';
