@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b16" />
+  <meta name="description" content="Apijoon — استودیوی یکپارچه هوش مصنوعی؛ چت با GPT، Claude، Gemini، DeepSeek و Grok، ساخت تصویر و ویدیو با مدل‌های واقعی، تبدیل متن به گفتار و بینایی ماشین. بدون API Key." />
+  <title>Apijoon — استودیوی هوش مصنوعی</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/" aria-label="Apijoon">
+        <img src="assets/img/favicon.svg" alt="" width="38" height="38" />
+        <span class="brand-text">Api<strong>joon</strong><small data-i18n="brand.tag">استودیوی هوش مصنوعی</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#/" data-route="dashboard"><svg class="ico"><use href="#i-home"/></svg><span data-i18n="nav.dashboard">داشبورد</span></a>
+        <a href="#/chat" data-route="chat"><svg class="ico"><use href="#i-chat"/></svg><span data-i18n="nav.chat">چت هوشمند</span><em class="nav-badge">۵۰۰+</em></a>
+        <a href="#/image" data-route="image"><svg class="ico"><use href="#i-image"/></svg><span data-i18n="nav.image">ساخت تصویر</span></a>
+        <a href="#/video" data-route="video"><svg class="ico"><use href="#i-video"/></svg><span data-i18n="nav.video">ساخت ویدیو</span><em class="nav-badge hot">NEW</em></a>
+        <a href="#/audio" data-route="audio"><svg class="ico"><use href="#i-audio"/></svg><span data-i18n="nav.audio">صدا و گفتار</span></a>
+        <a href="#/vision" data-route="vision"><svg class="ico"><use href="#i-eye"/></svg><span data-i18n="nav.vision">بینایی و OCR</span></a>
+        <a href="#/models" data-route="models"><svg class="ico"><use href="#i-cpu"/></svg><span data-i18n="nav.models">مدل‌ها</span></a>
+        <a href="#/settings" data-route="settings"><svg class="ico"><use href="#i-settings"/></svg><span data-i18n="nav.settings">تنظیمات</span></a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="user-card" id="user-card">
+          <div class="avatar" id="user-avatar">؟</div>
+          <div class="user-meta">
+            <b id="user-name" data-i18n="user.guest">مهمان</b>
+            <small id="user-status" data-i18n="user.signInHint">برای شروع وارد شو</small>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="auth-btn" data-i18n="user.signIn">ورود</button>
+        </div>
+        <p class="side-note" data-i18n="side.note">بدون API Key · هزینه با کاربر · متن‌باز</p>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+        <div class="topbar-title"><h1 id="page-title">داشبورد</h1><span class="crumb" id="page-sub">Apijoon Studio</span></div>
+        <div class="topbar-actions">
+          <span class="pill pill-live" id="puter-state" title="Puter.js"><i></i><span data-i18n="top.online">آنلاین</span></span>
+          <button class="icon-btn" id="lang-btn" title="Language">EN</button>
+          <button class="icon-btn" id="theme-btn" title="Theme"><svg class="ico"><use href="#i-sun"/></svg></button>
+          <a class="icon-btn" href="https://github.com/morymahrad-hue/Apijoon" target="_blank" rel="noopener" title="GitHub"><svg class="ico"><use href="#i-github"/></svg></a>
+        </div>
+      </header>
+      <main class="view" id="view"></main>
+      <footer class="foot">
+        <span>© ۲۰۲۶ Apijoon</span>
+        <span data-i18n="foot.powered">قدرت‌گرفته از Puter.js — همه مدل‌ها واقعی‌اند</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <div id="modal-root"></div>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6h-6v6H3z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path d="M3 4h18v16H3z"/><circle cx="8.5" cy="9" r="1.7" fill="currentColor" stroke="none"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="M3 5h13v14H3z"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m8 12 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l8-8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.7 5 3.5 7.8 9 9-5.5 1.2-8.3 4-9 9-.7-5-3.5-7.8-9-9 5.5-1.2 8.3-4 9-9z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4L8 8M4 20h16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 6H6v12h12v-4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.4 4.6-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+  </svg>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

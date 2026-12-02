@@ -1,0 +1,15 @@
+{
+  "name": "Apijoon — استودیوی هوش مصنوعی",
+  "short_name": "Apijoon",
+  "description": "چت، ساخت تصویر و ویدیو، صدا و بینایی با مدل‌های واقعی AI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

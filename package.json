@@ -1,0 +1,30 @@
+{
+  "name": "apijoon",
+  "version": "1.0.0",
+  "description": "Apijoon — استودیوی یکپارچه هوش مصنوعی؛ چت، تصویر، ویدیو، گفتار و بینایی با مدل‌های واقعی OpenAI، Anthropic، Google، xAI، DeepSeek و ... بدون نیاز به API Key.",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "start": "node tools/dev-server.mjs",
+    "test": "npm run test:unit && npm run test:render",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:render": "node tests/render.mjs",
+    "lint": "node --check src/app.js && node --check src/core/*.js && node --check src/pages/*.js && node --check src/components/*.js && node --check tests/render.mjs"
+  },
+  "keywords": [
+    "ai",
+    "puter",
+    "persian",
+    "image-generation",
+    "video-generation",
+    "chat"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8",
+    "jsdom": "^24.1.3"
+  }
+}
